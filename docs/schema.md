@@ -131,9 +131,31 @@ règles, il ne les règle pas (voir plus haut).
 | `ton` | non | Le ton des textes. |
 | `regles` | non | Les règles utiles à qui rédige, une phrase chacune (ce que rapporte un indice, combien de cartes dans une partie…). |
 | `contenu` | non | Ce que doit contenir une thématique complète, et comment le répartir. |
+| `creation` | non | Dans quel ordre un générateur crée le contenu de ce jeu. Voir « Les étapes de création ». |
 
 Les chiffres cités ici sont recopiés du code : quand une règle change dans le jeu, il faut mettre
 le texte à jour.
+
+### Les étapes de création
+
+Chaque jeu se remplit à sa manière. `creation` dit au CMS les étapes à suivre, dans l'ordre. Le jeu
+ne s'en sert pas. Sans cette clé, le CMS crée les listes une par une.
+
+```json
+"creation": [
+	{ "action": "creer", "liste": "evenements", "sans": ["categorie"], "consignes": "…" },
+	{ "action": "creer", "liste": "categories", "depuis": "evenements", "consignes": "…" },
+	{ "action": "relier", "champ": "evenements.categorie", "consignes": "…" }
+]
+```
+
+| Action | Clés | Ce que fait le générateur |
+|---|---|---|
+| `creer` | `liste` (obligatoire), `sans`, `depuis` | Ajoute des éléments à une liste. `sans` : champs laissés vides à cette étape. `depuis` : liste déjà remplie, qu'il lit en entier pour créer celle-ci. |
+| `relier` | `champ` (obligatoire, « liste.champ ») | Remplit un champ à `reference` : pour chaque élément, il choisit parmi les éléments de l'autre liste, ou aucun si rien ne convient. |
+
+`consignes` explique l'étape, en plus des consignes des emplacements. Les listes visées sont au premier
+niveau du schéma, sans `fixes`.
 
 ## Les types
 
@@ -395,7 +417,7 @@ fichier (`questions.json`, `themes.json`…).
 
 - **Ajouter un emplacement optionnel**, assouplir une contrainte, changer un libellé : la version
   ne change pas. Un ancien pack reste valide.
-- **Ajouter `jeu`, `consignes`, `exemple`, `reference` ou `cible`** : la version ne change pas,
+- **Ajouter `jeu`, `creation`, `consignes`, `exemple`, `reference` ou `cible`** : la version ne change pas,
   ces clés ne changent pas la forme du contenu. Un template qui ne les connaît pas refuse le
   schéma (« clé inconnue ») : un jeu qui les utilise demande ce template ou un plus récent. Le
   CMS les ignore tant qu'il ne les lit pas.

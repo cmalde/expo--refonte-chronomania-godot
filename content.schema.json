@@ -15,7 +15,26 @@
 			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes.",
 			"Toutes les cartes d'un pack se classent selon le même critère : pour une autre grandeur (par exemple des longueurs puis des volumes), faire un autre pack."
 		],
-		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), le nombre de places autour de la table, un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
+		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), le nombre de places autour de la table, un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes qui couvrent tout le sujet et les trois difficultés, chacune dans une famille, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack.",
+		"creation": [
+			{
+				"action": "creer",
+				"liste": "evenements",
+				"sans": ["categorie"],
+				"consignes": "Créer d'abord toutes les cartes, sans penser aux familles : elles seront faites ensuite, d'après les cartes. Couvrir tout le sujet, pas seulement ses parties les plus connues."
+			},
+			{
+				"action": "creer",
+				"liste": "categories",
+				"depuis": "evenements",
+				"consignes": "Lire toutes les cartes, puis former les familles qui les regroupent. Chaque carte doit y trouver une place évidente, même celles sur un sujet rare. Une famille réunit plusieurs sujets proches : jamais une famille par carte, ni une famille limitée à un seul élément si d'autres cartes restent sans place."
+			},
+			{
+				"action": "relier",
+				"champ": "evenements.categorie",
+				"consignes": "Choisir la famille qui a un vrai lien avec ce que dit la carte, celle qu'un visiteur devinerait. Ne pas chercher à remplir toutes les familles. Si aucune ne convient, ne pas en choisir : une personne décidera."
+			}
+		]
 	},
 	"charte": {
 		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
@@ -63,7 +82,7 @@
 			"type": "liste",
 			"libelle": "Familles de cartes",
 			"aide": "Une famille donne aux cartes leur dessin, leur couleur et le nom affiché dessus. Une carte désigne sa famille par son code.",
-			"consignes": "Regrouper les cartes en une dizaine de grandes familles de sujets, équilibrées (aucune ne dépasse un quart des cartes), faciles à reconnaître par leur dessin.",
+			"consignes": "Une dizaine de grandes familles de sujets, qui couvrent ensemble toutes les cartes du pack. Assez équilibrées (aucune ne dépasse un quart des cartes), bien distinctes les unes des autres, faciles à reconnaître par leur dessin.",
 			"min": 1,
 			"max": 40,
 			"cible": 8,
@@ -79,7 +98,7 @@
 			"type": "liste",
 			"libelle": "Cartes",
 			"aide": "Le jeu range les cartes d'après leur valeur, quel que soit leur ordre dans la liste. Il faut au moins 10 cartes faciles, 17 normales et 22 difficiles avec 4 places, 13 faciles, 19 normales et 25 difficiles avec 6 places.",
-			"consignes": "Chaque carte est un fait daté (chronologie) ou un élément mesurable (grandeur), que le joueur peut situer par déduction et non par chance. En grandeur, éviter deux valeurs presque égales : on ne pourrait pas les départager. Répartir les cartes sur toutes les familles et sur les trois difficultés.",
+			"consignes": "Chaque carte est un fait daté (chronologie) ou un élément mesurable (grandeur), que le joueur peut situer par déduction et non par chance. En grandeur, éviter deux valeurs presque égales : on ne pourrait pas les départager. Répartir les cartes sur tout le sujet et sur les trois difficultés. Jamais deux cartes sur le même élément, même sous un autre nom. Les valeurs ne se contredisent pas d'une carte à l'autre : une partie n'est jamais plus grande que le tout.",
 			"min": 10,
 			"max": 300,
 			"cible": 100,
@@ -100,7 +119,7 @@
 						{ "valeur": "difficile", "libelle": "Difficile" }
 					]
 				},
-				{ "id": "categorie", "type": "texte", "libelle": "Famille", "aide": "Le code d'une famille de la liste « Familles de cartes ».", "consignes": "Recopier exactement le code d'une famille de la liste « Familles de cartes ». Chaque famille doit avoir plusieurs cartes.", "exemple": "lune", "reference": "categories.code", "max": 30 },
+				{ "id": "categorie", "type": "texte", "libelle": "Famille", "aide": "Le code d'une famille de la liste « Familles de cartes ».", "consignes": "Recopier exactement le code de la famille qui a un vrai lien avec le sujet de la carte. Ne jamais ranger une carte par défaut : sans famille évidente, laisser vide et le signaler.", "exemple": "lune", "reference": "categories.code", "max": 30 },
 				{ "id": "illustration", "type": "image", "libelle": "Illustration propre à la carte", "aide": "Facultative : remplace le dessin de la famille. Image carrée, affichée deux fois, tête-bêche.", "consignes": "À n'utiliser que si le dessin de la famille ne convient pas à cette carte. Même style que les dessins des familles.", "optionnel": true, "ratio": [1, 1], "taille_min": [300, 300] },
 				{ "id": "photo", "type": "image", "libelle": "Photo", "aide": "Montrée aux joueurs après le résultat. Une photo ou une vidéo, pas les deux.", "consignes": "Une photo dont on a les droits, lisible sur une table tactile, sans texte ajouté.", "optionnel": true },
 				{ "id": "video", "type": "video", "libelle": "Vidéo", "aide": "Courte (moins de 30 s), sans son indispensable : elle passe dans chaque zone de joueur.", "consignes": "Une courte séquence, sans son indispensable.", "optionnel": true, "duree_max": 60 }

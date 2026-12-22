@@ -27,7 +27,13 @@ const FORMATS := {
 }
 
 ## Clés du bloc `jeu` : le jeu décrit, en lecture seule, à qui rédige ou génère un contenu.
-const JEU_KEYS := ["principe", "public", "ton", "regles", "contenu"]
+const JEU_KEYS := ["principe", "public", "ton", "regles", "contenu", "creation"]
+## Étapes de `jeu.creation` : clés acceptées pour chaque action. Le jeu ne s'en sert pas : elles
+## disent à un générateur dans quel ordre créer le contenu.
+const CREATION_KEYS := {
+	"creer": ["action", "liste", "sans", "depuis", "consignes"],
+	"relier": ["action", "champ", "consignes"],
+}
 ## Clés communes à tous les emplacements. `consignes` et `exemple` guident celui qui remplit
 ## l'emplacement (la médiation ou un générateur) : le jeu ne les lit pas.
 const COMMON_KEYS := [
@@ -163,6 +169,66 @@ func _check_jeu(jeu: Variant) -> void:
 			for rule: Variant in rules:
 				if not rule is String or str(rule).strip_edges().is_empty():
 					_error('jeu : chaque règle de "regles" doit être un texte non vide')
+	if jeu.has("creation"):
+		_check_creation(jeu.creation)
+
+
+## `jeu.creation` : des étapes qui visent des listes du premier niveau, sans éléments imposés.
+func _check_creation(steps: Variant) -> void:
+	if not steps is Array or (steps as Array).is_empty():
+		_error('jeu : "creation" doit être une liste non vide d\'étapes')
+		return
+	for i: int in (steps as Array).size():
+		var step: Variant = steps[i]
+		var where := "jeu.creation, étape %d" % (i + 1)
+		if not step is Dictionary or not CREATION_KEYS.has(step.get("action")):
+			_error('%s : "action" doit valoir %s' % [where, " ou ".join(CREATION_KEYS.keys())])
+			continue
+		_check_keys(step, CREATION_KEYS[step.action], where)
+		_check_type(step, "consignes", TYPE_STRING, where)
+		if step.action == "creer":
+			_check_creation_list(step, where)
+		else:
+			_check_creation_link(step, where)
+
+
+func _check_creation_list(step: Dictionary, where: String) -> void:
+	var fields := _free_list_fields(step.get("liste"))
+	if fields.is_empty():
+		_error('%s : "liste" ne désigne pas une liste libre du jeu' % where)
+		return
+	if step.has("depuis") and _free_list_fields(step.depuis).is_empty():
+		_error('%s : "depuis" ne désigne pas une liste libre du jeu' % where)
+	if not step.has("sans"):
+		return
+	if not step.sans is Array:
+		_error('%s : "sans" doit être une liste de champs' % where)
+		return
+	for id: Variant in step.sans:
+		if not fields.has(id):
+			_error('%s : "sans" cite un champ inconnu, "%s"' % [where, id])
+
+
+func _check_creation_link(step: Dictionary, where: String) -> void:
+	var target := str(step.get("champ", "")).split(".")
+	var fields := _free_list_fields(target[0])
+	var field: Variant = fields.get(target[1]) if target.size() == 2 else null
+	if not field is Dictionary or not field.has("reference"):
+		_error('%s : "champ" doit désigner un champ à "reference" (« liste.champ »)' % where)
+
+
+## Champs d'une liste libre du premier niveau, par identifiant (vide si elle n'existe pas).
+func _free_list_fields(id: Variant) -> Dictionary:
+	var fields := {}
+	for field: Variant in data.get("emplacements", []):
+		if not field is Dictionary or field.get("type") != "liste" or field.has("fixes"):
+			continue
+		if field.get("id") != id or not field.get("champs") is Array:
+			continue
+		for child: Variant in field.champs:
+			if child is Dictionary:
+				fields[child.get("id")] = child
+	return fields
 
 
 func _check_charte(charte: Variant) -> void:
