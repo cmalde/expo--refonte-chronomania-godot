@@ -31,8 +31,10 @@ const JEU_KEYS := ["principe", "public", "ton", "regles", "contenu", "creation"]
 ## Étapes de `jeu.creation` : clés acceptées pour chaque action. Le jeu ne s'en sert pas : elles
 ## disent à un générateur dans quel ordre créer le contenu.
 const CREATION_KEYS := {
-	"creer": ["action", "liste", "sans", "depuis", "consignes"],
+	"planifier": ["action", "champs", "liste", "consignes"],
+	"creer": ["action", "liste", "sans", "depuis", "par", "consignes"],
 	"relier": ["action", "champ", "consignes"],
+	"verifier": ["action", "liste", "consignes"],
 }
 ## Clés communes à tous les emplacements. `consignes` et `exemple` guident celui qui remplit
 ## l'emplacement (la médiation ou un générateur) : le jeu ne les lit pas.
@@ -186,10 +188,10 @@ func _check_creation(steps: Variant) -> void:
 			continue
 		_check_keys(step, CREATION_KEYS[step.action], where)
 		_check_type(step, "consignes", TYPE_STRING, where)
-		if step.action == "creer":
-			_check_creation_list(step, where)
-		else:
+		if step.action == "relier":
 			_check_creation_link(step, where)
+		else:
+			_check_creation_list(step, where)
 
 
 func _check_creation_list(step: Dictionary, where: String) -> void:
@@ -199,6 +201,12 @@ func _check_creation_list(step: Dictionary, where: String) -> void:
 		return
 	if step.has("depuis") and _free_list_fields(step.depuis).is_empty():
 		_error('%s : "depuis" ne désigne pas une liste libre du jeu' % where)
+	if step.has("par"):
+		var field: Variant = fields.get(step.par)
+		if not field is Dictionary or not field.has("reference"):
+			_error('%s : "par" doit citer un champ à "reference" de la liste' % where)
+	if step.has("champs"):
+		_check_creation_plan(step.champs, where)
 	if not step.has("sans"):
 		return
 	if not step.sans is Array:
@@ -207,6 +215,20 @@ func _check_creation_list(step: Dictionary, where: String) -> void:
 	for id: Variant in step.sans:
 		if not fields.has(id):
 			_error('%s : "sans" cite un champ inconnu, "%s"' % [where, id])
+
+
+## Champs décidés par le plan : au premier niveau du schéma, hors listes et groupes.
+func _check_creation_plan(ids: Variant, where: String) -> void:
+	if not ids is Array:
+		_error('%s : "champs" doit être une liste de champs' % where)
+		return
+	var known := []
+	for field: Variant in data.get("emplacements", []):
+		if field is Dictionary and not field.get("type") in ["liste", "groupe"]:
+			known.append(field.get("id"))
+	for id: Variant in ids:
+		if id not in known:
+			_error('%s : "champs" cite un champ inconnu, "%s"' % [where, id])
 
 
 func _check_creation_link(step: Dictionary, where: String) -> void:

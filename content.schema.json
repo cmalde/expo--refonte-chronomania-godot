@@ -15,24 +15,29 @@
 			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes.",
 			"Toutes les cartes d'un pack se classent selon le même critère : pour une autre grandeur (par exemple des longueurs puis des volumes), faire un autre pack."
 		],
-		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), le nombre de places autour de la table, un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes qui couvrent tout le sujet et les trois difficultés, chacune dans une famille, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack.",
+		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), ce qu'on mesure et son unité, le nombre de places autour de la table, un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes qui couvrent tout le sujet et les trois difficultés, chacune dans une famille, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack.",
 		"creation": [
 			{
-				"action": "creer",
-				"liste": "evenements",
-				"sans": ["categorie"],
-				"consignes": "Créer d'abord toutes les cartes, sans penser aux familles : elles seront faites ensuite, d'après les cartes. Couvrir tout le sujet, pas seulement ses parties les plus connues."
+				"action": "planifier",
+				"champs": ["classement", "mesure"],
+				"liste": "categories",
+				"consignes": "Choisir d'abord le classement et ce qu'on mesure. En grandeur : une seule mesure et une seule unité, qui existent pour toutes les cartes demandées, dont les valeurs sont bien connues et très étalées, et qui se lisent sans trop de zéros dans cette unité. S'il n'y a pas assez d'éléments à comparer par une même mesure, préférer la chronologie. Former ensuite des familles qui découpent tout le sujet, sans se recouvrir : pour un sujet donné, une seule famille doit venir à l'esprit. Répartir enfin les cartes, à peu près autant par famille. Écrire chaque sujet de carte en quelques mots, avec sa valeur approchée dans l'unité choisie (ou sa date) et sa difficulté, par exemple « le fémur d'un adulte, environ 45 cm, facile ». Un sujet qui n'a pas cette mesure n'a pas sa place ici. Jamais deux fois le même élément, même sous un autre nom ou dans une autre famille. Un tiers de cartes pour chaque difficulté."
 			},
 			{
 				"action": "creer",
-				"liste": "categories",
-				"depuis": "evenements",
-				"consignes": "Lire toutes les cartes, puis former les familles qui les regroupent. Chaque carte doit y trouver une place évidente, même celles sur un sujet rare. Une famille réunit plusieurs sujets proches : jamais une famille par carte, ni une famille limitée à un seul élément si d'autres cartes restent sans place."
+				"liste": "evenements",
+				"par": "categorie",
+				"consignes": "Écrire une carte pour chaque sujet prévu, sans en changer. La valeur approchée du sujet est un repère : donner la valeur exacte si elle est connue. Garder la mesure et l'unité du jeu, sans exception."
 			},
 			{
 				"action": "relier",
 				"champ": "evenements.categorie",
 				"consignes": "Choisir la famille qui a un vrai lien avec ce que dit la carte, celle qu'un visiteur devinerait. Ne pas chercher à remplir toutes les familles. Si aucune ne convient, ne pas en choisir : une personne décidera."
+			},
+			{
+				"action": "verifier",
+				"liste": "evenements",
+				"consignes": "Signaler une carte si : sa famille n'est pas celle qu'un visiteur devinerait ; elle parle du même élément qu'une autre ; elle emploie une autre mesure ou une autre unité que celles du jeu ; la valeur pour le classement ne correspond pas à la valeur affichée ; la valeur est fausse ou invraisemblable (un fémur d'adulte de 12 cm), ou contredit une autre carte ; l'élément ou l'indice donne la réponse."
 			}
 		]
 	},
@@ -53,6 +58,7 @@
 				{ "valeur": "grandeur", "libelle": "Grandeur (une mesure)" }
 			]
 		},
+		{ "id": "mesure", "type": "texte", "libelle": "Ce qu'on mesure", "aide": "La mesure et son unité, les mêmes pour toutes les cartes : « Des longueurs, en centimètres ». Le jeu ne l'affiche pas : c'est un repère pour ceux qui écrivent les cartes.", "consignes": "En grandeur : la mesure et son unité, en quelques mots. En chronologie : « Des dates ».", "exemple": "Des longueurs, en centimètres", "optionnel": true, "max": 80, "lignes": 1 },
 		{
 			"id": "places",
 			"type": "choix",
@@ -103,8 +109,8 @@
 			"max": 300,
 			"cible": 100,
 			"champs": [
-				{ "id": "valeur_affichee", "type": "texte", "libelle": "Valeur affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle » en chronologie ; « 1,70 m », « 300 km/h » en grandeur.", "consignes": "Chronologie : la date comme on veut la lire, dans l'usage de chaque langue (jour.mois.année en français, mois.jour.année en anglais). Grandeur : le nombre avec son unité, dans l'usage de chaque langue (virgule ou point décimal), toujours dans la même unité d'une carte à l'autre. Sans l'événement, sans commentaire.", "exemple": "21.07.1969", "traduit": true, "max": 30, "lignes": 1 },
-				{ "id": "valeur", "type": "nombre", "libelle": "Valeur (pour le classement)", "aide": "Non affichée : le nombre d'après lequel les cartes sont rangées. Chronologie : l'année, 1969, ou -240 avant J.-C. ; pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969, -44,0315 pour le 15 mars 44 avant J.-C. Grandeur : la mesure dans l'unité commune du pack.", "consignes": "Doit correspondre exactement à la valeur affichée. Chronologie : avant J.-C. = nombre négatif. Grandeur : le nombre seul, sans unité, dans la même unité pour toutes les cartes (par exemple des mètres : 1.7 pour « 1,70 m »).", "exemple": 1969.0721 },
+				{ "id": "valeur_affichee", "type": "texte", "libelle": "Valeur affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle » en chronologie ; « 1,70 m », « 300 km/h » en grandeur.", "consignes": "Chronologie : la date comme on veut la lire, dans l'usage de chaque langue (jour.mois.année en français, mois.jour.année en anglais). Grandeur : le nombre avec l'unité écrite dans « Ce qu'on mesure », la même sur toutes les cartes, dans l'usage de chaque langue (virgule ou point décimal). Sans l'événement, sans commentaire.", "exemple": "21.07.1969", "traduit": true, "max": 30, "lignes": 1 },
+				{ "id": "valeur", "type": "nombre", "libelle": "Valeur (pour le classement)", "aide": "Non affichée : le nombre d'après lequel les cartes sont rangées. Chronologie : l'année, 1969, ou -240 avant J.-C. ; pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969, -44,0315 pour le 15 mars 44 avant J.-C. Grandeur : la mesure dans l'unité commune du pack.", "consignes": "Doit correspondre exactement à la valeur affichée. Chronologie : avant J.-C. = nombre négatif. Grandeur : le nombre seul, dans l'unité de « Ce qu'on mesure » (en mètres, 1.7 pour « 1,70 m »).", "exemple": 1969.0721 },
 				{ "id": "evenement", "type": "texte", "libelle": "Élément à classer", "aide": "L'événement (chronologie) ou l'élément mesuré (grandeur).", "consignes": "Chronologie : une phrase qui dit ce qui s'est passé, sans la date ni l'année et sans repère d'époque : le joueur doit pouvoir le situer par déduction. Grandeur : le nom de l'élément mesuré, avec ce qu'il faut pour comprendre la mesure (« Le fémur d'un adulte », « Le trajet d'un globule rouge dans le corps »), sans la valeur. Un fait vérifiable, connu de plusieurs sources.", "exemple": "Neil Armstrong pose le pied sur la Lune.", "traduit": true, "max": 120, "lignes": 4 },
 				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère proposé au joueur contre un point : une époque, ou un point de comparaison.", "consignes": "Chronologie : un repère d'un autre domaine, de la même époque (une naissance, une œuvre, une invention) qui aide à situer l'année sans nommer l'événement ni donner sa date. Grandeur : un point de comparaison familier, du même ordre de grandeur (« à peu près la taille d'une main »), sans donner la valeur. Un fait exact, vérifié.", "exemple": "La même année, les Beatles publient l'album « Abbey Road ».", "traduit": true, "max": 130, "lignes": 4 },
 				{

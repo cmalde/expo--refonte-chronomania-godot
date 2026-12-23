@@ -143,16 +143,19 @@ ne s'en sert pas. Sans cette clé, le CMS crée les listes une par une.
 
 ```json
 "creation": [
-	{ "action": "creer", "liste": "evenements", "sans": ["categorie"], "consignes": "…" },
-	{ "action": "creer", "liste": "categories", "depuis": "evenements", "consignes": "…" },
-	{ "action": "relier", "champ": "evenements.categorie", "consignes": "…" }
+	{ "action": "planifier", "champs": ["classement", "mesure"], "liste": "categories", "consignes": "…" },
+	{ "action": "creer", "liste": "evenements", "par": "categorie", "consignes": "…" },
+	{ "action": "relier", "champ": "evenements.categorie", "consignes": "…" },
+	{ "action": "verifier", "liste": "evenements", "consignes": "…" }
 ]
 ```
 
 | Action | Clés | Ce que fait le générateur |
 |---|---|---|
-| `creer` | `liste` (obligatoire), `sans`, `depuis` | Ajoute des éléments à une liste. `sans` : champs laissés vides à cette étape. `depuis` : liste déjà remplie, qu'il lit en entier pour créer celle-ci. |
-| `relier` | `champ` (obligatoire, « liste.champ ») | Remplit un champ à `reference` : pour chaque élément, il choisit parmi les éléments de l'autre liste, ou aucun si rien ne convient. |
+| `planifier` | `liste` (obligatoire), `champs` | Prépare tout le jeu avant d'écrire, sans s'arrêter : il décide des `champs` (au premier niveau du schéma), crée les éléments de `liste`, puis prévoit les sujets que chacun recevra à l'étape `creer` … `par`. |
+| `creer` | `liste` (obligatoire), `par`, `sans`, `depuis` | Ajoute des éléments à une liste. `par` : champ à `reference` ; les éléments se créent groupe par groupe, et le générateur remplit lui-même ce champ. `sans` : champs laissés vides à cette étape. `depuis` : liste déjà remplie, qu'il lit en entier pour créer celle-ci. |
+| `relier` | `champ` (obligatoire, « liste.champ ») | Remplit un champ à `reference` resté vide : pour chaque élément, il choisit parmi les éléments de l'autre liste, ou aucun si rien ne convient. |
+| `verifier` | `liste` (obligatoire) | Relit toute la liste d'un coup et refait une fois les nouveaux éléments qui ont un défaut. |
 
 `consignes` explique l'étape, en plus des consignes des emplacements. Les listes visées sont au premier
 niveau du schéma, sans `fixes`.
