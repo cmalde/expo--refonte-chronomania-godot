@@ -21,13 +21,13 @@
 				"action": "planifier",
 				"champs": ["classement", "mesure"],
 				"liste": "categories",
-				"consignes": "Choisir d'abord le classement et ce qu'on mesure. En grandeur : une seule mesure et une seule unité, qui existent pour toutes les cartes demandées, dont les valeurs sont bien connues et très étalées, et qui se lisent sans trop de zéros dans cette unité. S'il n'y a pas assez d'éléments à comparer par une même mesure, préférer la chronologie. Former ensuite des familles qui découpent tout le sujet, sans se recouvrir : pour un sujet donné, une seule famille doit venir à l'esprit. Répartir enfin les cartes, à peu près autant par famille. Écrire chaque sujet de carte en quelques mots, avec sa valeur approchée dans l'unité choisie (ou sa date) et sa difficulté, par exemple « le fémur d'un adulte, environ 45 cm, facile ». Un sujet qui n'a pas cette mesure n'a pas sa place ici. Jamais deux fois le même élément, même sous un autre nom ou dans une autre famille. Un tiers de cartes pour chaque difficulté."
+				"consignes": "Choisir d'abord le classement et ce qu'on mesure. En grandeur : une seule mesure et une seule unité, qui existent pour toutes les cartes demandées, avec des valeurs bien connues, très étalées et toutes différentes. Des longueurs ne se mélangent pas avec des surfaces ou des poids. Garder seulement des éléments dont la valeur se lit bien dans cette unité : entre 0,1 et 10 000 environ, sinon choisir une autre unité ou d'autres éléments. S'il n'y a pas assez d'éléments à comparer par une même mesure, préférer la chronologie. Chaque carte porte sur le sujet demandé : un objet du quotidien peut servir de comparaison dans un indice, jamais de carte. Former ensuite des familles qui découpent tout le sujet, sans se recouvrir : pour un sujet donné, une seule famille doit venir à l'esprit. Jamais de famille fourre-tout (« Autres », « Divers », « Comparaisons »), ni de famille dont les éléments n'ont pas la mesure choisie. Répartir enfin les cartes, à peu près autant par famille. Écrire chaque sujet de carte en quelques mots, avec sa valeur approchée dans l'unité choisie (ou sa date), par exemple « le fémur d'un adulte, environ 45 cm ». Un sujet qui n'a pas cette mesure n'a pas sa place ici. Jamais deux fois le même élément, même sous un autre nom ou dans une autre famille. Un tiers de cartes pour chaque difficulté."
 			},
 			{
 				"action": "creer",
 				"liste": "evenements",
 				"par": "categorie",
-				"consignes": "Écrire une carte pour chaque sujet prévu, sans en changer. La valeur approchée du sujet est un repère : donner la valeur exacte si elle est connue. Garder la mesure et l'unité du jeu, sans exception."
+				"consignes": "Écrire une carte pour chaque sujet prévu, sans en changer. La valeur approchée du sujet est un repère : donner la valeur admise si elle est connue. Vérifier que l'indice va dans le même sens que la valeur : il ne doit pas faire croire à plus grand ou plus petit. Garder la mesure et l'unité du jeu, sans exception."
 			},
 			{
 				"action": "relier",
@@ -37,7 +37,7 @@
 			{
 				"action": "verifier",
 				"liste": "evenements",
-				"consignes": "Signaler une carte si : sa famille n'est pas celle qu'un visiteur devinerait ; elle parle du même élément qu'une autre ; elle emploie une autre mesure ou une autre unité que celles du jeu ; la valeur pour le classement ne correspond pas à la valeur affichée ; la valeur est fausse ou invraisemblable (un fémur d'adulte de 12 cm), ou contredit une autre carte ; l'élément ou l'indice donne la réponse."
+				"consignes": "La famille d'une carte ne change plus. Signaler une carte si : elle n'a aucun rapport avec sa famille ; elle ne parle pas du sujet demandé ; elle parle du même élément qu'une autre ; elle emploie une autre mesure ou une autre unité que celles du jeu ; la valeur pour le classement ne correspond pas à la valeur affichée ; la valeur est fausse ou invraisemblable (un fémur d'adulte de 12 cm), ou contredit une autre carte ; elle a exactement la même valeur qu'une autre ; l'indice est faux, ou ne va pas avec la valeur ; l'élément ou l'indice donne la réponse."
 			}
 		]
 	},
@@ -80,7 +80,7 @@
 			"type": "groupe",
 			"libelle": "Fonds d'écran",
 			"champs": [
-				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Sans texte. Image 1920 × 1080, vue d'en haut : les joueurs sont tout autour. Fond aussi de l'écran titre et des choix de langue et de difficulté.", "consignes": "Une ambiance qui évoque la thématique, avec des zones sombres et peu chargées : les cartes et les textes doivent rester lisibles par-dessus.", "ratio": [16, 9], "taille_min": [1280, 720] }
+				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Un décor seul, sans texte ni personnage. Image 1920 × 1080, posée à plat : on la regarde de tous les côtés, elle n'a ni haut ni bas. Fond aussi de l'écran titre et des choix de langue et de difficulté.", "consignes": "Une ambiance qui évoque la thématique, sans joueur, ni main, ni table dessinés, avec des zones sombres et peu chargées : les cartes et les textes doivent rester lisibles par-dessus.", "ratio": [16, 9], "taille_min": [1280, 720] }
 			]
 		},
 		{
